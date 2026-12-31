@@ -463,6 +463,14 @@
           <div class="text-xs font-bold gold-text"><i class="fa-solid fa-qrcode mr-1"></i> QRIS Pembayaran Resmi</div>
           <img id="co-qris-img" src="https://placehold.co/260x260/141416/d4af37?text=QRIS+ZANN+STURR" alt="QRIS" class="w-44 h-44 mx-auto rounded-xl object-contain bg-white p-1.5 border border-gold/30" />
           <p id="co-qris-instr" class="text-[10px] text-neutral-500">Transfer sesuai total pembayaran lalu unggah bukti transfer di bawah ini.</p>
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" onclick="downloadQrisImage()" class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold border border-gold/40 text-[11px] font-bold transition">
+              <i class="fa-solid fa-download mr-1"></i> Download QRIS
+            </button>
+            <button type="button" onclick="openLightbox(document.getElementById('co-qris-img').src, 'QRIS Pembayaran ZANN STURR')" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-neutral-200 border border-white/15 text-[11px] font-semibold transition">
+              <i class="fa-solid fa-expand mr-1"></i> Perbesar
+            </button>
+          </div>
         </div>
 
         <div>
@@ -738,6 +746,47 @@
         reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
       });
+    }
+
+    async function downloadQrisImage() {
+      const img = document.getElementById('co-qris-img');
+      const src = img?.getAttribute('src') || '';
+      if (!src) {
+        showToast('Gambar QRIS belum tersedia.', 'error');
+        return;
+      }
+
+      const fileName = 'QRIS-ZANN-STURR.png';
+
+      try {
+        if (src.startsWith('data:')) {
+          const a = document.createElement('a');
+          a.href = src;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('QRIS berhasil diunduh.');
+          return;
+        }
+
+        const res = await fetch(src, { mode: 'cors' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('QRIS berhasil diunduh.');
+      } catch (err) {
+        // Fallback jika bucket/server memblokir CORS: buka di tab baru agar tetap bisa disimpan
+        window.open(src, '_blank', 'noopener');
+        showToast('Membuka QRIS di tab baru; tekan & tahan gambar untuk menyimpan.', 'info');
+      }
     }
 
     function initSupabase() {
