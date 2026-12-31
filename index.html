@@ -1516,8 +1516,96 @@
             ${pay ? `<button type="button" onclick="viewPrivateProof('${esc(pay.proof_path)}', '${esc(o.order_code)}')" class="px-3 py-1 rounded-lg bg-gold/20 text-gold font-bold">Lihat Bukti Privat (Signed URL)</button>` : ''}
           </div>`;
         }).join('') || `<div class="text-center py-8 text-xs text-neutral-500">Belum ada pesanan.</div>`;
-      } else {
-        body.innerHTML = `<div class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/20 text-xs text-neutral-400">Tab <b>${esc(currentAdminTab)}</b> terhubung langsung ke tabel Supabase. Silakan kelola data langsung melalui form atau Supabase Table Editor.</div>`;
+      } else if (currentAdminTab === 'qris') {
+        const qris = data.paymentMethods.find(p => p.type === 'qris') || data.paymentMethods[0] || {};
+        body.innerHTML = `
+          <form onsubmit="adminSaveQris(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Pengaturan QRIS Pembayaran</div>
+            <input id="aq-instr" value="${esc(qris.instructions || '')}" placeholder="Instruksi pembayaran QRIS..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+            <div><label class="text-[10px]">Upload Gambar QRIS (bucket product-images)</label><input id="aq-file" type="file" accept="image/*" class="w-full text-[11px]" /></div>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan QRIS</button>
+          </form>
+          <form onsubmit="adminAddGallery(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Tambah Galeri Pembayaran Publik</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ag-title" required placeholder="Judul bukti/galeri" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="ag-date" placeholder="Tanggal tampil (mis. 31 Des 2026)" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+            </div>
+            <div><label class="text-[10px]">Upload Gambar (bucket product-images)</label><input id="ag-file" type="file" accept="image/*" required class="w-full text-[11px]" /></div>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Publish ke Galeri</button>
+          </form>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${data.publicGallery.map(g => `
+              <div class="p-2 rounded-xl bg-neutral-50 dark:bg-obsidian border border-gold/20 space-y-1.5 text-xs">
+                <img src="${esc(g.image_url)}" class="w-full h-24 object-cover rounded-lg" />
+                <div class="font-bold truncate">${esc(g.title)}</div>
+                <button type="button" onclick="adminDeleteGallery('${g.id}')" class="w-full py-1 rounded bg-red-500/15 text-red-500 text-[10px] font-bold">Hapus</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentAdminTab === 'testiwa') {
+        const mode = data.settings?.schedule_mode || 'AUTO';
+        const dayType = data.settings?.schedule_day_type || 'MASUK';
+        const wa0 = data.waContacts[0] || {};
+        body.innerHTML = `
+          <form onsubmit="adminSaveSchedule(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Jadwal & Status Toko (WIB)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="as-mode" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-gold/25 font-bold">
+                ${['AUTO','ONLINE','OFFLINE','LIBUR'].map(m => `<option value="${m}" ${mode===m?'selected':''}>Mode: ${m}</option>`).join('')}
+              </select>
+              <select id="as-day" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-gold/25 font-bold">
+                ${['MASUK','LIBUR'].map(d => `<option value="${d}" ${dayType===d?'selected':''}>Hari Auto: ${d}</option>`).join('')}
+              </select>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan Jadwal</button>
+          </form>
+          <form onsubmit="adminSaveWa(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Kontak WhatsApp Admin</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="awa-label" value="${esc(wa0.label || 'Admin Utama')}" placeholder="Label WA" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="awa-phone" value="${esc(wa0.phone_international || '')}" placeholder="628xxxxxxxxxx" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan WA</button>
+          </form>
+          <div id="admin-testi-list" class="space-y-2 text-xs text-neutral-400">Memuat antrean testimoni...</div>
+        `;
+        adminLoadPendingTestimonials();
+      } else if (currentAdminTab === 'promobot') {
+        body.innerHTML = `
+          <form onsubmit="adminAddPromo(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Tambah Voucher Promosi</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="apromo-code" required placeholder="KODEVOUCHER" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25 uppercase" />
+              <input id="apromo-pct" type="number" placeholder="Diskon %" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="apromo-fix" type="number" placeholder="Diskon Rupiah" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan Voucher</button>
+          </form>
+          <div class="space-y-1.5">
+            ${data.promotions.map(pr => `
+              <div class="p-3 rounded-xl bg-neutral-50 dark:bg-obsidian border border-gold/20 flex items-center justify-between text-xs">
+                <div><b>${esc(pr.voucher_code)}</b> • ${pr.discount_percent ? pr.discount_percent + '%' : formatRp(pr.discount_fixed)}</div>
+                <button type="button" onclick="adminDeletePromo('${pr.id}')" class="px-2 py-1 rounded bg-red-500/15 text-red-500 font-bold">Hapus</button>
+              </div>
+            `).join('')}
+          </div>
+          <form onsubmit="adminAddFaq(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
+            <div class="font-bold gold-text">Tambah Bot FAQ</div>
+            <input id="afaq-kw" required placeholder="Kata kunci (pisah koma, mis: rekber,joki)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+            <textarea id="afaq-ans" rows="2" required placeholder="Jawaban Bot Zann..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan FAQ</button>
+          </form>
+          <div class="space-y-1.5">
+            ${data.botFaq.map(f => `
+              <div class="p-3 rounded-xl bg-neutral-50 dark:bg-obsidian border border-gold/20 flex items-center justify-between gap-2 text-xs">
+                <div><b>[${esc((f.keywords || []).join(', '))}]</b> ${esc(f.answer)}</div>
+                <button type="button" onclick="adminDeleteFaq('${f.id}')" class="px-2 py-1 rounded bg-red-500/15 text-red-500 font-bold shrink-0">Hapus</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
       }
     }
 
@@ -1582,6 +1670,106 @@
       if (error || !signed?.signedUrl) { showToast('Gagal membuat signed URL bukti privat.', 'error'); return; }
       openLightbox(signed.signedUrl, `Bukti Privat ${code} (Berlaku 60 detik)`);
     }
+    async function adminSaveQris(e) {
+      e.preventDefault();
+      const instructions = document.getElementById('aq-instr').value.trim();
+      const file = document.getElementById('aq-file').files[0];
+      const existing = data.paymentMethods.find(p => p.type === 'qris') || data.paymentMethods[0];
+      let qris_image_url = existing?.qris_image_url || null;
+      if (file) {
+        const path = `qris_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+        const { error } = await sb.storage.from('product-images').upload(path, file);
+        if (error) { showToast('Upload QRIS gagal: ' + error.message, 'error'); return; }
+        qris_image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+      }
+      if (existing?.id) {
+        await sb.from('payment_methods').update({ instructions, qris_image_url, is_active: true }).eq('id', existing.id);
+      } else {
+        await sb.from('payment_methods').insert({ type: 'qris', name: 'QRIS', instructions, qris_image_url, is_active: true, sort_order: 0 });
+      }
+      showToast('QRIS tersimpan!');
+      loadPublicData();
+    }
+    async function adminAddGallery(e) {
+      e.preventDefault();
+      const title = document.getElementById('ag-title').value.trim();
+      const display_date = document.getElementById('ag-date').value.trim();
+      const file = document.getElementById('ag-file').files[0];
+      if (!file) return;
+      const path = `gal_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+      const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
+      if (upErr) { showToast('Upload gagal: ' + upErr.message, 'error'); return; }
+      const image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+      const { error } = await sb.from('public_payment_gallery').insert({ title, display_date, image_url, is_published: true, sort_order: data.publicGallery.length });
+      if (error) { showToast('Simpan galeri gagal: ' + error.message, 'error'); return; }
+      showToast('Galeri publik ditambahkan!');
+      loadPublicData();
+    }
+    async function adminDeleteGallery(id) {
+      await sb.from('public_payment_gallery').delete().eq('id', id);
+      showToast('Galeri dihapus.');
+      loadPublicData();
+    }
+    async function adminSaveSchedule(e) {
+      e.preventDefault();
+      const schedule_mode = document.getElementById('as-mode').value;
+      const schedule_day_type = document.getElementById('as-day').value;
+      await sb.from('store_settings').upsert([
+        { key: 'schedule_mode', value: schedule_mode },
+        { key: 'schedule_day_type', value: schedule_day_type }
+      ], { onConflict: 'key' });
+      showToast('Jadwal disimpan!');
+      loadPublicData();
+    }
+    async function adminSaveWa(e) {
+      e.preventDefault();
+      const label = document.getElementById('awa-label').value.trim() || 'Admin Utama';
+      const phone_international = cleanPhone(document.getElementById('awa-phone').value.trim());
+      const existing = data.waContacts[0];
+      if (existing?.id) {
+        await sb.from('whatsapp_contacts').update({ label, phone_international, is_active: true }).eq('id', existing.id);
+      } else {
+        await sb.from('whatsapp_contacts').insert({ label, phone_international, default_message: 'Halo Admin ZANN STURR', is_active: true, sort_order: 0 });
+      }
+      showToast('Kontak WA tersimpan!');
+      loadPublicData();
+    }
+    async function adminLoadPendingTestimonials() {
+      const box = document.getElementById('admin-testi-list');
+      if (!box || !sb) return;
+      const { data: rows } = await sb.from('testimonials').select('*').order('created_at', { ascending: false }).limit(20);
+      if (!rows?.length) { box.innerHTML = `<div class="text-neutral-500">Belum ada testimoni.</div>`; return; }
+      box.innerHTML = rows.map(t => `
+        <div class="p-3 rounded-xl bg-neutral-50 dark:bg-obsidian border border-gold/20 flex items-center justify-between gap-2">
+          <div><b>${esc(t.customer_name)}</b> (${t.rating}★): "${esc(t.message)}" <span class="text-[10px] ${t.is_approved ? 'text-emerald-500' : 'text-amber-500'}">${t.is_approved ? 'Approved' : 'Pending'}</span></div>
+          <div class="flex gap-1 shrink-0">
+            ${!t.is_approved ? `<button type="button" onclick="adminApproveTesti('${t.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">Approve</button>` : ''}
+            <button type="button" onclick="adminDeleteTesti('${t.id}')" class="px-2 py-1 rounded bg-red-500/15 text-red-500 font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    async function adminApproveTesti(id) { await sb.from('testimonials').update({ is_approved: true }).eq('id', id); adminLoadPendingTestimonials(); loadPublicData(); }
+    async function adminDeleteTesti(id) { await sb.from('testimonials').delete().eq('id', id); adminLoadPendingTestimonials(); loadPublicData(); }
+    async function adminAddPromo(e) {
+      e.preventDefault();
+      const voucher_code = document.getElementById('apromo-code').value.trim().toUpperCase();
+      const discount_percent = Number(document.getElementById('apromo-pct').value) || null;
+      const discount_fixed = Number(document.getElementById('apromo-fix').value) || null;
+      await sb.from('promotions').insert({ voucher_code, discount_percent, discount_fixed, is_active: true });
+      showToast('Voucher ditambahkan!');
+      loadPublicData();
+    }
+    async function adminDeletePromo(id) { await sb.from('promotions').delete().eq('id', id); loadPublicData(); }
+    async function adminAddFaq(e) {
+      e.preventDefault();
+      const keywords = document.getElementById('afaq-kw').value.split(',').map(s => s.trim()).filter(Boolean);
+      const answer = document.getElementById('afaq-ans').value.trim();
+      await sb.from('bot_faq').insert({ keywords, answer, is_active: true });
+      showToast('FAQ ditambahkan!');
+      loadPublicData();
+    }
+    async function adminDeleteFaq(id) { await sb.from('bot_faq').delete().eq('id', id); loadPublicData(); }
 
     // THEME & INIT
     function toggleTheme() {
