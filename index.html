@@ -94,7 +94,7 @@
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <div class="text-amber-700 dark:text-amber-300">
         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-        <b>Supabase Publishable Key belum diatur.</b> Mode fallback lokal aktif; masukkan Publishable Key (`sb_publishable_...`) untuk database live.
+        <b>Supabase Publishable Key belum diatur.</b> Katalog &amp; fitur publik tetap tampil dari mode fallback; masukkan Publishable Key (`sb_publishable_...`) untuk sinkronisasi live.
       </div>
       <button type="button" onclick="openConfigModal()" class="px-3 py-1 rounded-lg bg-gold text-obsidian font-bold text-[11px] shrink-0">
         Atur Koneksi Supabase
@@ -153,13 +153,13 @@
       <div class="relative p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-3 text-center md:text-left max-w-xl">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-light text-[11px] font-bold tracking-wider uppercase">
-            <i class="fa-solid fa-bolt text-gold"></i> <span id="hero-badge-text">Official Store • Supabase Live</span>
+            <i class="fa-solid fa-bolt text-gold"></i> <span id="hero-badge-text">Official Store • Publik &amp; Live</span>
           </span>
           <h1 id="hero-title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
             Belanja Premium di <span class="gold-text">ZANN STURR</span>
           </h1>
           <p id="hero-subtitle" class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-            Pembayaran QRIS terverifikasi, bukti pembayaran tersimpan privat, invoice digital otomatis, dan cek pesanan aman dengan token unik.
+            Pembayaran QRIS terverifikasi (bisa diunduh), galeri bukti publik, testimoni pelanggan, katalog produk terbuka, dan cek pesanan aman.
           </p>
           <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-2">
             <a href="#produk" class="px-5 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-gold/25 hover:opacity-95 active:scale-95 transition">
@@ -209,7 +209,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="font-display text-2xl font-bold">Katalog <span class="gold-text">Produk</span></h2>
-          <p class="text-xs text-neutral-500 dark:text-neutral-400">Pilih produk, lihat detail lengkap, lalu masukkan keranjang atau beli langsung.</p>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400">Terbuka untuk semua pengunjung — pilih produk, lihat detail, atau beli langsung.</p>
         </div>
         <div class="relative w-full sm:w-64">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-xs"></i>
@@ -230,7 +230,7 @@
         </span>
         <div>
           <h2 class="font-display text-xl font-bold">Aktivitas Pesanan Terbaru</h2>
-          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Hanya menampilkan nama pembeli & produk yang dibeli secara aman.</p>
+          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Hanya menampilkan nama pembeli &amp; waktu transaksi secara aman.</p>
         </div>
       </div>
       <div id="live-orders-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -287,7 +287,7 @@
     <section id="galeri" class="scroll-mt-20 space-y-4">
       <div>
         <h2 class="font-display text-2xl font-bold">Galeri Pembayaran <span class="gold-text">Publik</span></h2>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400">Hanya menampilkan gambar yang dikurasi & diizinkan admin untuk publik.</p>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400">Bukti transaksi &amp; QRIS publik yang dapat dilihat dan diperbesar semua orang.</p>
       </div>
       <div id="public-proof-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
     </section>
@@ -296,7 +296,7 @@
     <section id="testimoni" class="scroll-mt-20 space-y-6">
       <div>
         <h2 class="font-display text-2xl font-bold">Testimoni <span class="gold-text">Pelanggan</span></h2>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400">Ulasan yang telah disetujui admin.</p>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400">Ulasan pelanggan terverifikasi &amp; yang disetujui admin.</p>
       </div>
       <div id="testimonials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
@@ -373,14 +373,14 @@
         <div class="w-8 h-8 rounded-xl gold-gradient text-obsidian flex items-center justify-center font-bold"><i class="fa-solid fa-robot"></i></div>
         <div>
           <div class="font-bold text-sm gold-text">BOT ZANN</div>
-          <div class="text-[10px] text-neutral-400">Terhubung ke Produk & FAQ</div>
+          <div class="text-[10px] text-neutral-400">Terhubung ke Produk &amp; FAQ</div>
         </div>
       </div>
       <button type="button" onclick="toggleBot()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div id="bot-messages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs bg-neutral-50 dark:bg-obsidian/60"></div>
     <div class="p-2 flex flex-wrap gap-1.5 border-t border-neutral-200 dark:border-gold/15 bg-white dark:bg-charcoal">
-      <button type="button" onclick="botQuickAsk('daftar produk')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-graphite border border-gold/25 hover:border-gold">Produk & Harga</button>
+      <button type="button" onclick="botQuickAsk('daftar produk')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-graphite border border-gold/25 hover:border-gold">Produk &amp; Harga</button>
       <button type="button" onclick="botQuickAsk('cara beli')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-graphite border border-gold/25 hover:border-gold">Cara Belanja</button>
       <button type="button" onclick="botQuickAsk('pembayaran')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-graphite border border-gold/25 hover:border-gold">Pembayaran</button>
       <button type="button" onclick="botQuickAsk('cek pesanan')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-graphite border border-gold/25 hover:border-gold">Cek Pesanan</button>
@@ -489,7 +489,7 @@
           <div class="flex items-center justify-between border-b border-neutral-200 dark:border-gold/20 pb-2">
             <div>
               <div class="font-display font-bold text-lg gold-text">ZANN STURR</div>
-              <div class="text-[10px] text-neutral-500">Invoice & Token Pelacakan</div>
+              <div class="text-[10px] text-neutral-500">Invoice &amp; Token Pelacakan</div>
             </div>
             <div class="text-right">
               <div class="text-[10px] text-neutral-500">ID Pesanan</div>
@@ -555,7 +555,7 @@
       <form onsubmit="saveSupabaseConfig(event)" class="space-y-3">
         <input id="cfg-pub-key" type="text" required placeholder="sb_publishable_..." class="w-full px-3 py-2.5 rounded-xl text-xs font-mono bg-neutral-50 dark:bg-obsidian border border-neutral-300 dark:border-gold/30 focus:outline-none focus:border-gold" />
         <div class="flex gap-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">Simpan & Hubungkan</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl gold-gradient text-obsidian font-bold text-xs">Simpan &amp; Hubungkan</button>
           <button type="button" onclick="clearSupabaseConfig()" class="px-3 py-2.5 rounded-xl border border-red-500/40 text-red-500 font-bold text-xs">Reset</button>
         </div>
       </form>
@@ -586,7 +586,7 @@
         </div>
         <div>
           <h3 class="font-display font-bold text-xl">Login Admin</h3>
-          <p class="text-xs text-neutral-500 mt-1">Gunakan akun Email & Password yang terdaftar di Supabase Auth dengan role <b>admin</b>.</p>
+          <p class="text-xs text-neutral-500 mt-1">Gunakan akun Email &amp; Password yang terdaftar di Supabase Auth dengan role <b>admin</b>.</p>
         </div>
         <form onsubmit="adminLogin(event)" class="space-y-3 text-left">
           <input id="admin-email-input" type="email" required placeholder="Email Admin" class="w-full px-4 py-3 rounded-xl text-xs bg-neutral-100 dark:bg-obsidian border border-neutral-300 dark:border-gold/30 focus:outline-none focus:border-gold" />
@@ -599,11 +599,11 @@
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="px-4 py-2.5 border-b border-neutral-200 dark:border-gold/20 flex items-center gap-2 overflow-x-auto no-scrollbar bg-neutral-50 dark:bg-obsidian/60 shrink-0">
           <button type="button" data-tab="ringkasan" onclick="switchAdminTab('ringkasan')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-gold text-obsidian">Ringkasan</button>
-          <button type="button" data-tab="produk" onclick="switchAdminTab('produk')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Produk & Urutan</button>
-          <button type="button" data-tab="pesanan" onclick="switchAdminTab('pesanan')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Pesanan & Bukti</button>
-          <button type="button" data-tab="qris" onclick="switchAdminTab('qris')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">QRIS & Galeri</button>
-          <button type="button" data-tab="testiwa" onclick="switchAdminTab('testiwa')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Testimoni, WA & Jadwal</button>
-          <button type="button" data-tab="promobot" onclick="switchAdminTab('promobot')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Promosi & Bot FAQ</button>
+          <button type="button" data-tab="produk" onclick="switchAdminTab('produk')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Produk &amp; Urutan</button>
+          <button type="button" data-tab="pesanan" onclick="switchAdminTab('pesanan')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Pesanan &amp; Bukti</button>
+          <button type="button" data-tab="qris" onclick="switchAdminTab('qris')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">QRIS &amp; Galeri</button>
+          <button type="button" data-tab="testiwa" onclick="switchAdminTab('testiwa')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Testimoni, WA &amp; Jadwal</button>
+          <button type="button" data-tab="promobot" onclick="switchAdminTab('promobot')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20">Promosi &amp; Bot FAQ</button>
         </div>
         <div id="admin-tab-body" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
       </div>
@@ -613,6 +613,109 @@
   <script>
     const SUPABASE_URL = 'https://ndrdpzlxwkqqpqjnupbu.supabase.co';
     const LOCAL_STORE_KEY = 'zann_store_fallback_v1';
+
+    // Data awal publik agar produk, QRIS, galeri bukti, testimoni & WA tetap bisa dilihat semua orang
+    const DEFAULT_PUBLIC_SEED = {
+      categories: [
+        { id: 'cat-joki', name: 'Joki & Rank' },
+        { id: 'cat-rekber', name: 'Rekber' },
+        { id: 'cat-key', name: 'Key VIP' }
+      ],
+      products: [
+        {
+          id: 'seed-mlbb-boost',
+          category_id: 'cat-joki',
+          name: 'MLBB Boost Rank Express',
+          description: 'Joki rank aman, proses cepat, bisa request lane & hero.',
+          price: 25000,
+          flash_sale_price: 19000,
+          is_flash_sale: true,
+          stock: 25,
+          is_available: true,
+          image_url: 'https://placehold.co/600x400/141416/d4af37?text=MLBB+BOOST',
+          sort_order: 0
+        },
+        {
+          id: 'seed-rekber-vip',
+          category_id: 'cat-rekber',
+          name: 'Jasa Rekber / Middleman',
+          description: 'Transaksi aman antar pemain dengan konfirmasi dua arah.',
+          price: 10000,
+          is_flash_sale: false,
+          stock: 99,
+          is_available: true,
+          image_url: 'https://placehold.co/600x400/141416/d4af37?text=REKBER+AMAN',
+          sort_order: 1
+        },
+        {
+          id: 'seed-key-overlay',
+          category_id: 'cat-key',
+          name: 'Access Key Overlay VIP',
+          description: 'Lisensi akses fitur overlay & utilitas resmi ZANN STURR.',
+          price: 50000,
+          is_flash_sale: false,
+          stock: 15,
+          is_available: true,
+          image_url: 'https://placehold.co/600x400/141416/d4af37?text=KEY+VIP',
+          sort_order: 2
+        }
+      ],
+      paymentMethods: [
+        {
+          id: 'seed-qris',
+          type: 'qris',
+          name: 'QRIS All Pay',
+          instructions: 'Scan atau download QRIS di atas, bayar sesuai total, lalu upload bukti transfer.',
+          qris_image_url: 'https://placehold.co/320x320/ffffff/141416?text=QRIS+ZANN+STURR',
+          is_active: true
+        }
+      ],
+      publicGallery: [
+        {
+          id: 'seed-gal-1',
+          title: 'Konfirmasi QRIS Terverifikasi',
+          display_date: 'Publik',
+          image_url: 'https://placehold.co/600x450/141416/d4af37?text=BUKTI+QRIS+1',
+          is_published: true
+        },
+        {
+          id: 'seed-gal-2',
+          title: 'Pencairan & Rekber Selesai',
+          display_date: 'Publik',
+          image_url: 'https://placehold.co/600x450/141416/f3e5ab?text=BUKTI+REKBER',
+          is_published: true
+        }
+      ],
+      waContacts: [
+        {
+          id: 'seed-wa-1',
+          label: 'Admin ZANN STURR',
+          phone_international: '6281234567890',
+          default_message: 'Halo Admin ZANN STURR, saya ingin order.',
+          is_active: true
+        }
+      ],
+      testimonials: [
+        {
+          id: 'seed-t-1',
+          customer_name: 'Raka M.',
+          rating: 5,
+          message: 'Proses cepat, QRIS gampang di-download, admin responsif.',
+          is_approved: true
+        },
+        {
+          id: 'seed-t-2',
+          customer_name: 'Nadia K.',
+          rating: 5,
+          message: 'Rekber aman dan invoice langsung keluar setelah checkout.',
+          is_approved: true
+        }
+      ],
+      recentActivity: [
+        { name: 'Raka M.', code: 'ZS-849201', at: 'Baru saja' },
+        { name: 'Nadia K.', code: 'ZS-849188', at: '5 mnt lalu' }
+      ]
+    };
 
     function getPublishableKey() {
       return (window.ZANN_ENV && window.ZANN_ENV.SUPABASE_PUBLISHABLE_KEY)
@@ -649,9 +752,20 @@
     let editingProductId = null;
     let draggedProdId = null;
 
+    function ensurePublicSeed() {
+      if (!data.categories.length) data.categories = [...DEFAULT_PUBLIC_SEED.categories];
+      if (!data.products.length) data.products = [...DEFAULT_PUBLIC_SEED.products];
+      if (!data.paymentMethods.length) data.paymentMethods = [...DEFAULT_PUBLIC_SEED.paymentMethods];
+      if (!data.publicGallery.length) data.publicGallery = [...DEFAULT_PUBLIC_SEED.publicGallery];
+      if (!data.waContacts.length) data.waContacts = [...DEFAULT_PUBLIC_SEED.waContacts];
+      if (!data.testimonials.length) data.testimonials = [...DEFAULT_PUBLIC_SEED.testimonials];
+      if (!data.recentActivity.length) data.recentActivity = [...DEFAULT_PUBLIC_SEED.recentActivity];
+    }
+
     function saveLocalFallback() {
       try {
         localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
+          categories: data.categories,
           products: data.products,
           paymentMethods: data.paymentMethods,
           publicGallery: data.publicGallery,
@@ -670,6 +784,7 @@
         const raw = localStorage.getItem(LOCAL_STORE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
+        if (parsed.categories?.length && !data.categories.length) data.categories = parsed.categories;
         if (parsed.products?.length && !data.products.length) data.products = parsed.products;
         if (parsed.paymentMethods?.length && !data.paymentMethods.length) data.paymentMethods = parsed.paymentMethods;
         if (parsed.publicGallery?.length && !data.publicGallery.length) data.publicGallery = parsed.publicGallery;
@@ -783,7 +898,6 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast('QRIS berhasil diunduh.');
       } catch (err) {
-        // Fallback jika bucket/server memblokir CORS: buka di tab baru agar tetap bisa disimpan
         window.open(src, '_blank', 'noopener');
         showToast('Membuka QRIS di tab baru; tekan & tahan gambar untuk menyimpan.', 'info');
       }
@@ -791,6 +905,8 @@
 
     function initSupabase() {
       loadLocalFallback();
+      ensurePublicSeed();
+
       const key = getPublishableKey();
       const banner = document.getElementById('supabase-setup-banner');
       const dot = document.getElementById('db-dot-icon');
@@ -800,7 +916,7 @@
         sb = null;
         banner.classList.remove('hidden');
         dot.className = 'fa-solid fa-database text-xs text-amber-500';
-        label.textContent = 'Fallback Lokal';
+        label.textContent = 'Fallback Publik';
         renderAll();
         return;
       }
@@ -810,6 +926,7 @@
         banner.classList.add('hidden');
         dot.className = 'fa-solid fa-database text-xs text-emerald-500';
         label.textContent = 'Supabase Connected';
+        renderAll();
         loadPublicData();
         setupRealtime();
         checkExistingSession();
@@ -860,12 +977,12 @@
           sb.from('store_settings').select('*')
         ]);
 
-        if (cats.data) data.categories = cats.data;
-        if (prods.data && !prods.error) data.products = prods.data;
-        if (pm.data && !pm.error) data.paymentMethods = pm.data;
-        if (gal.data && !gal.error) data.publicGallery = gal.data;
-        if (wa.data && !wa.error) data.waContacts = wa.data;
-        if (testi.data && !testi.error) data.testimonials = testi.data;
+        if (cats.data?.length) data.categories = cats.data;
+        if (prods.data?.length && !prods.error) data.products = prods.data;
+        if (pm.data?.length && !pm.error) data.paymentMethods = pm.data;
+        if (gal.data?.length && !gal.error) data.publicGallery = gal.data;
+        if (wa.data?.length && !wa.error) data.waContacts = wa.data;
+        if (testi.data?.length && !testi.error) data.testimonials = testi.data;
         if (bh.data && !bh.error) data.businessHours = bh.data;
         if (faq.data && !faq.error) data.botFaq = faq.data;
         if (promos.data && !promos.error) data.promotions = promos.data;
@@ -874,9 +991,11 @@
           settings.data.forEach(s => { map[s.key] = s.value; });
           if (Object.keys(map).length) data.settings = map;
         }
+        ensurePublicSeed();
         renderAll();
       } catch (err) {
         console.error('Load public data error:', err);
+        ensurePublicSeed();
         renderAll();
       }
     }
@@ -1091,11 +1210,12 @@
 
     function renderTestimonials() {
       const grid = document.getElementById('testimonials-grid');
-      if (!data.testimonials.length) {
+      const approved = data.testimonials.filter(t => t.is_approved !== false);
+      if (!approved.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-neutral-500">Belum ada testimoni yang disetujui admin.</div>`;
         return;
       }
-      grid.innerHTML = data.testimonials.map(t => `
+      grid.innerHTML = approved.map(t => `
         <div class="p-4 rounded-2xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-gold/20 space-y-2">
           <div class="flex items-center justify-between">
             <div class="font-bold text-sm">${esc(t.customer_name)}</div>
@@ -1395,7 +1515,7 @@
       document.getElementById('bot-drawer').classList.toggle('hidden');
       if (!botOpened) {
         botOpened = true;
-        appendBot('bot', 'Halo! Saya <b>BOT ZANN</b>. Saya membaca data produk & FAQ ZANN STURR.');
+        appendBot('bot', 'Halo! Saya <b>BOT ZANN</b>. Saya membaca data produk &amp; FAQ ZANN STURR.');
       }
     }
     function botQuickAsk(t) { document.getElementById('bot-input').value = t; sendBotMessage(new Event('submit')); }
@@ -1425,13 +1545,13 @@
         const list = data.products.map(p => `• <b>${esc(p.name)}</b>: ${formatRp(p.price)}`).join('<br>');
         appendBot('bot', list || 'Belum ada produk di katalog.');
       } else if (low.includes('cara') || low.includes('belanja')) {
-        appendBot('bot', '1. Pilih produk & klik Beli/+Cart.<br>2. Isi Nama, Email, No. WA.<br>3. Scan QRIS & unggah bukti bayar.<br>4. Simpan ID Pesanan & Token Rahasia.');
+        appendBot('bot', '1. Pilih produk &amp; klik Beli/+Cart.<br>2. Isi Nama, Email, No. WA.<br>3. Download/Scan QRIS &amp; unggah bukti bayar.<br>4. Simpan ID Pesanan &amp; Token Rahasia.');
       } else if (low.includes('bayar') || low.includes('qris')) {
-        appendBot('bot', 'Pembayaran menggunakan <b>QRIS resmi</b> dari admin saat checkout.');
+        appendBot('bot', 'Pembayaran menggunakan <b>QRIS resmi</b> yang bisa diunduh langsung saat checkout.');
       } else if (low.includes('cek') || low.includes('status')) {
         appendBot('bot', 'Gunakan menu <b>Cek Status Pesanan</b> dengan ID Pesanan + Email/No. WA/Token Rahasia.');
       } else if (low.includes('jadwal')) {
-        appendBot('bot', `Status saat ini: <b>${getStoreStatus().label}</b>.<br>LIBUR: 06.00-23.00 WIB.<br>MASUK: 06.00-10.00 & 17.00-21.00 WIB.`);
+        appendBot('bot', `Status saat ini: <b>${getStoreStatus().label}</b>.<br>LIBUR: 06.00-23.00 WIB.<br>MASUK: 06.00-10.00 &amp; 17.00-21.00 WIB.`);
       } else if (low.includes('kontak') || low.includes('admin') || low.includes('wa')) {
         const link = waLink('Halo Admin ZANN STURR');
         appendBot('bot', link === '#' ? 'Nomor WhatsApp admin belum diatur.' : `Hubungi admin: <a href="${link}" target="_blank" class="text-gold underline font-bold">Chat WhatsApp</a>`);
@@ -1569,7 +1689,7 @@
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan Produk</button>
           </form>
-          <div class="text-[11px] text-neutral-400">Tip: Seret (drag & drop) kartu produk di bawah untuk mengatur urutan tampilan.</div>
+          <div class="text-[11px] text-neutral-400">Tip: Seret (drag &amp; drop) kartu produk di bawah untuk mengatur urutan tampilan.</div>
           <div class="space-y-2">
             ${data.products.map(p => `
               <div draggable="true" ondragstart="onProdDragStart(event,'${p.id}')" ondragover="onProdDragOver(event)" ondragleave="onProdDragLeave(event)" ondrop="onProdDrop(event,'${p.id}')" class="drag-item p-3 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-neutral-200 dark:border-gold/20 flex items-center gap-3 text-xs cursor-move">
@@ -1634,7 +1754,7 @@
         const wa0 = data.waContacts[0] || {};
         body.innerHTML = `
           <form onsubmit="adminSaveSchedule(event)" class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/25 space-y-3 text-xs">
-            <div class="font-bold gold-text">Jadwal & Status Toko (WIB)</div>
+            <div class="font-bold gold-text">Jadwal &amp; Status Toko (WIB)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="as-mode" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-gold/25 font-bold">
                 ${['AUTO','ONLINE','OFFLINE','LIBUR'].map(m => `<option value="${m}" ${mode===m?'selected':''}>Mode: ${m}</option>`).join('')}
@@ -1808,7 +1928,7 @@
       }
 
       if (sb) {
-        if (existing?.id && !String(existing.id).startsWith('loc_')) {
+        if (existing?.id && !String(existing.id).startsWith('loc_') && !String(existing.id).startsWith('seed-')) {
           await sb.from('payment_methods').update({ instructions, qris_image_url, is_active: true }).eq('id', existing.id);
         } else {
           await sb.from('payment_methods').insert({ type: 'qris', name: 'QRIS', instructions, qris_image_url, is_active: true, sort_order: 0 });
@@ -1879,7 +1999,7 @@
       const phone_international = cleanPhone(document.getElementById('awa-phone').value.trim());
       const existing = data.waContacts[0];
       if (sb) {
-        if (existing?.id && !String(existing.id).startsWith('loc_')) {
+        if (existing?.id && !String(existing.id).startsWith('loc_') && !String(existing.id).startsWith('seed-')) {
           await sb.from('whatsapp_contacts').update({ label, phone_international, is_active: true }).eq('id', existing.id);
         } else {
           await sb.from('whatsapp_contacts').insert({ label, phone_international, default_message: 'Halo Admin ZANN STURR', is_active: true, sort_order: 0 });
@@ -1902,7 +2022,7 @@
       let rows = data.testimonials;
       if (sb) {
         const { data: dbRows, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false }).limit(20);
-        if (!error && dbRows) rows = dbRows;
+        if (!error && dbRows?.length) rows = dbRows;
       }
       if (!rows?.length) { box.innerHTML = `<div class="text-neutral-500">Belum ada testimoni.</div>`; return; }
       box.innerHTML = rows.map(t => `
