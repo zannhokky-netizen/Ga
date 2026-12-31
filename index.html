@@ -89,12 +89,12 @@
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-80 z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- SUPABASE CONFIG WARNING BANNER (Tampil jika Publishable Key belum diisi) -->
+  <!-- SUPABASE CONFIG WARNING BANNER -->
   <div id="supabase-setup-banner" class="hidden bg-amber-500/15 border-b border-amber-500/40 px-4 py-2.5 text-xs">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <div class="text-amber-700 dark:text-amber-300">
         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-        <b>Supabase Publishable Key belum diatur.</b> Masukkan Publishable Key (`sb_publishable_...`) untuk mengaktifkan database live.
+        <b>Supabase Publishable Key belum diatur.</b> Mode fallback lokal aktif; masukkan Publishable Key (`sb_publishable_...`) untuk database live.
       </div>
       <button type="button" onclick="openConfigModal()" class="px-3 py-1 rounded-lg bg-gold text-obsidian font-bold text-[11px] shrink-0">
         Atur Koneksi Supabase
@@ -105,7 +105,6 @@
   <!-- HEADER / NAVBAR -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-obsidian/85 border-b border-neutral-200 dark:border-gold/20">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <!-- Brand -->
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
         <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-obsidian font-extrabold gold-glow">
           <i class="fa-solid fa-crown"></i>
@@ -119,7 +118,6 @@
         </div>
       </a>
 
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-neutral-600 dark:text-neutral-300">
         <a href="#produk" class="hover:text-gold transition">Produk</a>
         <a href="#transaksi-live" class="hover:text-gold transition">Aktivitas</a>
@@ -129,7 +127,6 @@
         <a href="#testimoni" class="hover:text-gold transition">Testimoni</a>
       </nav>
 
-      <!-- Action Buttons -->
       <div class="flex items-center gap-2">
         <button type="button" onclick="openConfigModal()" title="Konfigurasi Supabase" class="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-charcoal border border-neutral-200 dark:border-gold/25 flex items-center justify-center hover:border-gold transition">
           <i id="db-dot-icon" class="fa-solid fa-database text-xs text-neutral-400"></i>
@@ -150,7 +147,6 @@
   </header>
 
   <main id="top" class="max-w-6xl mx-auto px-4 pt-5 space-y-12">
-
     <!-- 1. HERO / BERANDA -->
     <section class="relative rounded-3xl overflow-hidden bg-neutral-900 dark:bg-charcoal border border-gold/30 shadow-2xl gold-glow">
       <div class="absolute inset-0 bg-gradient-to-br from-obsidian via-charcoal to-neutral-900 opacity-95"></div>
@@ -202,7 +198,7 @@
         </span>
         <div>
           <h2 class="font-display text-xl font-bold">Flash Sale Spesial</h2>
-          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Penawaran terbatas langsung dari database ZANN STURR</p>
+          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Penawaran terbatas langsung dari katalog ZANN STURR</p>
         </div>
       </div>
       <div id="flash-sale-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
@@ -226,7 +222,7 @@
       <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
     </section>
 
-    <!-- AKTIVITAS TRANSAKSI PUBLIK (PRIVASI AMAN) -->
+    <!-- AKTIVITAS TRANSAKSI PUBLIK -->
     <section id="transaksi-live" class="space-y-4 scroll-mt-20">
       <div class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-500 flex items-center justify-center">
@@ -234,7 +230,7 @@
         </span>
         <div>
           <h2 class="font-display text-xl font-bold">Aktivitas Pesanan Terbaru</h2>
-          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Hanya menampilkan nama pembeli & produk yang dibeli secara aman (email, no. HP & bukti pribadi disembunyikan).</p>
+          <p class="text-[11px] text-neutral-500 dark:text-neutral-400">Hanya menampilkan nama pembeli & produk yang dibeli secara aman.</p>
         </div>
       </div>
       <div id="live-orders-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -291,7 +287,7 @@
     <section id="galeri" class="scroll-mt-20 space-y-4">
       <div>
         <h2 class="font-display text-2xl font-bold">Galeri Pembayaran <span class="gold-text">Publik</span></h2>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400">Hanya menampilkan gambar yang dikurasi & diizinkan admin untuk publik. Bukti pribadi pelanggan tetap rahasia.</p>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400">Hanya menampilkan gambar yang dikurasi & diizinkan admin untuk publik.</p>
       </div>
       <div id="public-proof-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
     </section>
@@ -338,7 +334,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="pt-8 pb-4 border-t border-neutral-200 dark:border-gold/15 text-center space-y-2 text-xs text-neutral-500">
       <div class="font-display font-bold text-base gold-text">ZANN STURR</div>
       <div id="footer-wa-links" class="flex flex-wrap justify-center gap-2 pt-1"></div>
@@ -346,7 +341,7 @@
     </footer>
   </main>
 
-  <!-- MOBILE BOTTOM NAVIGATION (ANDROID) -->
+  <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-obsidian/95 backdrop-blur-md border-t border-neutral-200 dark:border-gold/25 px-2 py-1.5 flex items-center justify-around">
     <a href="#top" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-neutral-600 dark:text-neutral-300 px-2 py-1">
       <i class="fa-solid fa-house text-sm text-gold"></i><span>Beranda</span>
@@ -366,7 +361,7 @@
     </button>
   </nav>
 
-  <!-- FLOATING BOT ZANN BUTTON (DESKTOP) -->
+  <!-- FLOATING BOT ZANN BUTTON -->
   <button type="button" onclick="toggleBot()" title="Tanya Bot Zann" class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2 px-4 py-3 rounded-2xl gold-gradient text-obsidian font-extrabold text-xs shadow-2xl shadow-gold/30 hover:scale-105 active:scale-95 transition">
     <i class="fa-solid fa-robot text-base"></i><span>Bot Zann</span>
   </button>
@@ -378,7 +373,7 @@
         <div class="w-8 h-8 rounded-xl gold-gradient text-obsidian flex items-center justify-center font-bold"><i class="fa-solid fa-robot"></i></div>
         <div>
           <div class="font-bold text-sm gold-text">BOT ZANN</div>
-          <div class="text-[10px] text-neutral-400">Terhubung ke Produk & FAQ Supabase</div>
+          <div class="text-[10px] text-neutral-400">Terhubung ke Produk & FAQ</div>
         </div>
       </div>
       <button type="button" onclick="toggleBot()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
@@ -442,7 +437,7 @@
           <div class="flex justify-between font-extrabold text-sm pt-1.5 border-t border-neutral-200 dark:border-gold/15">
             <span>Total Bayar</span><span id="co-total-display" class="gold-text">Rp0</span>
           </div>
-          <div class="text-[10px] text-neutral-400">Harga divalidasi ulang oleh backend (Supabase RPC) saat transaksi dibuat.</div>
+          <div class="text-[10px] text-neutral-400">Harga divalidasi ulang saat transaksi dibuat.</div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -467,7 +462,7 @@
         <div class="p-3 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/30 text-center space-y-2">
           <div class="text-xs font-bold gold-text"><i class="fa-solid fa-qrcode mr-1"></i> QRIS Pembayaran Resmi</div>
           <img id="co-qris-img" src="https://placehold.co/260x260/141416/d4af37?text=QRIS+ZANN+STURR" alt="QRIS" class="w-44 h-44 mx-auto rounded-xl object-contain bg-white p-1.5 border border-gold/30" />
-          <p id="co-qris-instr" class="text-[10px] text-neutral-500">Transfer sesuai total pembayaran lalu unggah bukti transfer di bawah ini. Status akan menunggu verifikasi admin.</p>
+          <p id="co-qris-instr" class="text-[10px] text-neutral-500">Transfer sesuai total pembayaran lalu unggah bukti transfer di bawah ini.</p>
         </div>
 
         <div>
@@ -547,7 +542,7 @@
       </div>
       <div class="text-xs text-neutral-500 space-y-1">
         <div>URL: <code class="text-gold">https://ndrdpzlxwkqqpqjnupbu.supabase.co</code></div>
-        <p>Masukkan <b>Publishable Key</b> (`sb_publishable_...` atau anon key) dari dashboard Supabase Anda. <b>Jangan pernah</b> memasukkan Secret Key / Service Role Key!</p>
+        <p>Masukkan <b>Publishable Key</b> (`sb_publishable_...` atau anon key). <b>Jangan pernah</b> memasukkan Secret / Service Role Key!</p>
       </div>
       <form onsubmit="saveSupabaseConfig(event)" class="space-y-3">
         <input id="cfg-pub-key" type="text" required placeholder="sb_publishable_..." class="w-full px-3 py-2.5 rounded-xl text-xs font-mono bg-neutral-50 dark:bg-obsidian border border-neutral-300 dark:border-gold/30 focus:outline-none focus:border-gold" />
@@ -577,7 +572,6 @@
         </div>
       </div>
 
-      <!-- Login Form (Supabase Auth) -->
       <div id="admin-login-view" class="p-6 sm:p-8 max-w-sm mx-auto w-full text-center space-y-4">
         <div class="w-14 h-14 mx-auto rounded-2xl gold-gradient text-obsidian flex items-center justify-center text-2xl shadow-lg shadow-gold/25">
           <i class="fa-solid fa-lock"></i>
@@ -594,7 +588,6 @@
         <div id="admin-cooldown-msg" class="hidden text-xs text-red-500 font-semibold"></div>
       </div>
 
-      <!-- Admin Dashboard View -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
         <div class="px-4 py-2.5 border-b border-neutral-200 dark:border-gold/20 flex items-center gap-2 overflow-x-auto no-scrollbar bg-neutral-50 dark:bg-obsidian/60 shrink-0">
           <button type="button" data-tab="ringkasan" onclick="switchAdminTab('ringkasan')" class="admin-tab px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 bg-gold text-obsidian">Ringkasan</button>
@@ -609,12 +602,10 @@
     </div>
   </div>
 
-  <!-- MAIN APP SCRIPT -->
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI SUPABASE TERPUSAT (TANPA SECRET KEY / PASSWORD DI JS)
-    // =========================================================================
     const SUPABASE_URL = 'https://ndrdpzlxwkqqpqjnupbu.supabase.co';
+    const LOCAL_STORE_KEY = 'zann_store_fallback_v1';
+
     function getPublishableKey() {
       return (window.ZANN_ENV && window.ZANN_ENV.SUPABASE_PUBLISHABLE_KEY)
         || localStorage.getItem('zann_supabase_publishable_key')
@@ -627,7 +618,6 @@
     let loginAttempts = 0;
     let loginCooldownUntil = 0;
 
-    // Cache data dari Supabase
     let data = {
       categories: [],
       products: [],
@@ -640,7 +630,6 @@
       promotions: [],
       settings: {},
       recentActivity: [],
-      // Admin-only
       orders: [],
       payments: [],
       adminActivity: []
@@ -652,9 +641,45 @@
     let editingProductId = null;
     let draggedProdId = null;
 
-    // =========================================================================
-    // 2. HELPERS
-    // =========================================================================
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify({
+          products: data.products,
+          paymentMethods: data.paymentMethods,
+          publicGallery: data.publicGallery,
+          waContacts: data.waContacts,
+          testimonials: data.testimonials,
+          botFaq: data.botFaq,
+          promotions: data.promotions,
+          settings: data.settings,
+          orders: data.orders
+        }));
+      } catch (e) {}
+    }
+
+    function loadLocalFallback() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.products?.length && !data.products.length) data.products = parsed.products;
+        if (parsed.paymentMethods?.length && !data.paymentMethods.length) data.paymentMethods = parsed.paymentMethods;
+        if (parsed.publicGallery?.length && !data.publicGallery.length) data.publicGallery = parsed.publicGallery;
+        if (parsed.waContacts?.length && !data.waContacts.length) data.waContacts = parsed.waContacts;
+        if (parsed.testimonials?.length && !data.testimonials.length) data.testimonials = parsed.testimonials;
+        if (parsed.botFaq?.length && !data.botFaq.length) data.botFaq = parsed.botFaq;
+        if (parsed.promotions?.length && !data.promotions.length) data.promotions = parsed.promotions;
+        if (parsed.settings && !Object.keys(data.settings).length) data.settings = parsed.settings;
+        if (parsed.orders?.length && !data.orders.length) data.orders = parsed.orders;
+      } catch (e) {}
+    }
+
+    function parseNumberInput(raw, fallback = 0) {
+      const cleaned = String(raw ?? '').replace(/[^\d-]/g, '');
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
     function formatRp(num) {
       return 'Rp' + Number(num || 0).toLocaleString('id-ID');
     }
@@ -705,11 +730,18 @@
       ta.remove();
       showToast(`${label} berhasil disalin!`);
     }
+    function fileToDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
 
-    // =========================================================================
-    // 3. SUPABASE INIT & CONFIG MODAL
-    // =========================================================================
     function initSupabase() {
+      loadLocalFallback();
       const key = getPublishableKey();
       const banner = document.getElementById('supabase-setup-banner');
       const dot = document.getElementById('db-dot-icon');
@@ -719,7 +751,7 @@
         sb = null;
         banner.classList.remove('hidden');
         dot.className = 'fa-solid fa-database text-xs text-amber-500';
-        label.textContent = 'Perlu Publishable Key';
+        label.textContent = 'Fallback Lokal';
         renderAll();
         return;
       }
@@ -735,6 +767,7 @@
       } catch (e) {
         console.error('Supabase init error:', e);
         showToast('Gagal inisialisasi Supabase. Periksa Publishable Key.', 'error');
+        renderAll();
       }
     }
 
@@ -763,7 +796,7 @@
     }
 
     async function loadPublicData() {
-      if (!sb) return;
+      if (!sb) { renderAll(); return; }
       try {
         const [cats, prods, pm, gal, wa, testi, bh, faq, promos, settings] = await Promise.all([
           sb.from('categories').select('*').order('sort_order', { ascending: true }),
@@ -779,21 +812,23 @@
         ]);
 
         if (cats.data) data.categories = cats.data;
-        if (prods.data) data.products = prods.data;
-        if (pm.data) data.paymentMethods = pm.data;
-        if (gal.data) data.publicGallery = gal.data;
-        if (wa.data) data.waContacts = wa.data;
-        if (testi.data) data.testimonials = testi.data;
-        if (bh.data) data.businessHours = bh.data;
-        if (faq.data) data.botFaq = faq.data;
-        if (promos.data) data.promotions = promos.data;
-        if (settings.data) {
-          data.settings = {};
-          settings.data.forEach(s => { data.settings[s.key] = s.value; });
+        if (prods.data && !prods.error) data.products = prods.data;
+        if (pm.data && !pm.error) data.paymentMethods = pm.data;
+        if (gal.data && !gal.error) data.publicGallery = gal.data;
+        if (wa.data && !wa.error) data.waContacts = wa.data;
+        if (testi.data && !testi.error) data.testimonials = testi.data;
+        if (bh.data && !bh.error) data.businessHours = bh.data;
+        if (faq.data && !faq.error) data.botFaq = faq.data;
+        if (promos.data && !promos.error) data.promotions = promos.data;
+        if (settings.data && !settings.error) {
+          const map = {};
+          settings.data.forEach(s => { map[s.key] = s.value; });
+          if (Object.keys(map).length) data.settings = map;
         }
         renderAll();
       } catch (err) {
         console.error('Load public data error:', err);
+        renderAll();
       }
     }
 
@@ -816,18 +851,15 @@
         .subscribe();
     }
 
-    // =========================================================================
-    // 4. CLOCK & JADWAL ONLINE (WIB / Asia/Jakarta)
-    // =========================================================================
     function getStoreStatus() {
-      const mode = data.settings?.schedule_mode || 'AUTO'; // AUTO | ONLINE | OFFLINE | LIBUR
+      const mode = data.settings?.schedule_mode || 'AUTO';
       if (mode === 'ONLINE') return { label: 'ONLINE', online: true };
       if (mode === 'OFFLINE') return { label: 'OFFLINE', online: false };
       if (mode === 'LIBUR') return { label: 'LIBUR', online: false };
 
       const wib = getWibNow();
       const mins = wib.getHours() * 60 + wib.getMinutes();
-      const dayType = data.settings?.schedule_day_type || 'MASUK'; // LIBUR | MASUK
+      const dayType = data.settings?.schedule_day_type || 'MASUK';
       if (dayType === 'LIBUR') {
         const ok = mins >= 6 * 60 && mins < 23 * 60;
         return { label: ok ? 'ONLINE' : 'DI LUAR JAM OPERASIONAL', online: ok };
@@ -865,9 +897,6 @@
       }
     }
 
-    // =========================================================================
-    // 5. RENDER UI
-    // =========================================================================
     function renderAll() {
       const waBtn = document.getElementById('hero-wa-btn');
       if (waBtn) {
@@ -945,7 +974,7 @@
         return matchCat && matchQ;
       });
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-neutral-500">${sb ? 'Belum ada produk di katalog.' : 'Hubungkan Supabase Publishable Key untuk memuat produk.'}</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-neutral-500">Belum ada produk di katalog.</div>`;
         return;
       }
       grid.innerHTML = filtered.map(p => {
@@ -983,7 +1012,7 @@
       const box = document.getElementById('live-orders-feed');
       if (!box) return;
       if (!data.recentActivity.length) {
-        box.innerHTML = `<div class="col-span-full p-4 rounded-2xl bg-white dark:bg-charcoal border border-dashed border-neutral-300 dark:border-gold/25 text-center text-xs text-neutral-500">Menunggu pesanan real-time baru masuk melalui Supabase Realtime.</div>`;
+        box.innerHTML = `<div class="col-span-full p-4 rounded-2xl bg-white dark:bg-charcoal border border-dashed border-neutral-300 dark:border-gold/25 text-center text-xs text-neutral-500">Menunggu pesanan real-time baru masuk.</div>`;
         return;
       }
       box.innerHTML = data.recentActivity.map(a => `
@@ -1028,9 +1057,6 @@
       `).join('');
     }
 
-    // =========================================================================
-    // 6. PRODUCT DETAIL, CART, CHECKOUT & SUPABASE ORDER RPC
-    // =========================================================================
     function openProductDetail(id) {
       const p = data.products.find(x => x.id === id);
       if (!p) return;
@@ -1138,7 +1164,6 @@
 
     function openCheckoutModal() {
       if (!cart.length) { showToast('Keranjang masih kosong.', 'error'); return; }
-      if (!sb) { openConfigModal(); showToast('Atur Publishable Key Supabase dulu untuk checkout.', 'error'); return; }
       closeCartDrawer();
       const { total } = getCartTotals();
       document.getElementById('checkout-form').classList.remove('hidden');
@@ -1151,7 +1176,7 @@
 
     async function submitOrder(e) {
       e.preventDefault();
-      if (!sb || !cart.length) return;
+      if (!cart.length) return;
       const btn = document.getElementById('co-submit-btn');
       btn.disabled = true;
       btn.textContent = 'Memproses Pesanan...';
@@ -1164,49 +1189,64 @@
         const { subtotal, discount, total } = getCartTotals();
         const orderCode = 'ZS-' + Math.floor(100000 + Math.random() * 900000);
         const token = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2,'0')).join('');
-
-        const { data: order, error: oErr } = await sb.from('orders').insert({
-          order_code: orderCode,
-          tracking_token: token,
-          customer_name: name,
-          customer_email: email,
-          customer_phone: phone,
-          notes,
-          subtotal,
-          discount_amount: discount,
-          total_amount: total,
-          payment_status: 'waiting_verification',
-          order_status: 'menunggu_pembayaran'
-        }).select().single();
-
-        if (oErr) throw oErr;
-
         const itemsPayload = cart.map(i => ({
-          order_id: order.id,
           product_id: i.id,
           product_name: i.name,
           unit_price: i.price,
           quantity: i.qty,
           line_total: i.price * i.qty
         }));
-        await sb.from('order_items').insert(itemsPayload);
 
-        // Upload bukti privat jika ada
-        const proofFile = document.getElementById('co-proof-file').files[0];
-        if (proofFile) {
-          const path = `${orderCode}/${Date.now()}_${proofFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-          const { error: upErr } = await sb.storage.from('payment-proofs-private').upload(path, proofFile);
-          if (!upErr) {
-            await sb.from('payments').insert({
-              order_id: order.id,
-              amount: total,
-              proof_path: path,
-              status: 'waiting_verification'
-            });
+        let savedToDb = false;
+        if (sb) {
+          const { data: order, error: oErr } = await sb.from('orders').insert({
+            order_code: orderCode,
+            tracking_token: token,
+            customer_name: name,
+            customer_email: email,
+            customer_phone: phone,
+            notes,
+            subtotal,
+            discount_amount: discount,
+            total_amount: total,
+            payment_status: 'waiting_verification',
+            order_status: 'menunggu_pembayaran'
+          }).select().single();
+
+          if (!oErr && order) {
+            savedToDb = true;
+            await sb.from('order_items').insert(itemsPayload.map(x => ({ ...x, order_id: order.id })));
+            const proofFile = document.getElementById('co-proof-file').files[0];
+            if (proofFile) {
+              const path = `${orderCode}/${Date.now()}_${proofFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+              const { error: upErr } = await sb.storage.from('payment-proofs-private').upload(path, proofFile);
+              if (!upErr) {
+                await sb.from('payments').insert({ order_id: order.id, amount: total, proof_path: path, status: 'waiting_verification' });
+              }
+            }
           }
         }
 
-        // Invoice view
+        if (!savedToDb) {
+          data.orders.unshift({
+            id: 'local_' + Date.now(),
+            order_code: orderCode,
+            tracking_token: token,
+            customer_name: name,
+            customer_email: email,
+            customer_phone: phone,
+            total_amount: total,
+            payment_status: 'waiting_verification',
+            order_status: 'menunggu_pembayaran',
+            order_items: itemsPayload
+          });
+          saveLocalFallback();
+        }
+
+        data.recentActivity.unshift({ name, code: orderCode, at: new Date().toLocaleTimeString('id-ID') });
+        data.recentActivity = data.recentActivity.slice(0, 6);
+        renderLiveFeed();
+
         document.getElementById('inv-order-id').textContent = orderCode;
         document.getElementById('inv-token').textContent = token;
         document.getElementById('inv-buyer').textContent = name;
@@ -1222,7 +1262,7 @@
         updateCartUI();
         document.getElementById('checkout-form').classList.add('hidden');
         document.getElementById('invoice-view').classList.remove('hidden');
-        showToast(`Pesanan ${orderCode} berhasil dibuat!`);
+        showToast(savedToDb ? `Pesanan ${orderCode} berhasil dibuat!` : `Pesanan ${orderCode} disimpan lokal (fallback).`, 'info');
       } catch (err) {
         console.error(err);
         showToast('Gagal membuat pesanan: ' + (err.message || err), 'error');
@@ -1232,36 +1272,40 @@
       }
     }
 
-    // =========================================================================
-    // 7. CEK STATUS PESANAN (RPC AMAN)
-    // =========================================================================
     async function checkOrderStatus(e) {
       e.preventDefault();
-      if (!sb) { openConfigModal(); return; }
       const code = document.getElementById('track-order-id').value.trim().toUpperCase();
-      const verify = document.getElementById('track-order-verify').value.trim();
+      const verify = document.getElementById('track-order-verify').value.trim().toLowerCase();
       const resEl = document.getElementById('track-order-result');
       resEl.classList.remove('hidden');
       resEl.innerHTML = `<div class="text-xs text-neutral-400">Memverifikasi...</div>`;
 
-      const { data: order, error } = await sb.rpc('check_order_status', { p_order_code: code, p_verify: verify });
-      if (error || !order) {
+      let order = null;
+      if (sb) {
+        const { data: rpcOrder, error } = await sb.rpc('check_order_status', { p_order_code: code, p_verify: verify });
+        if (!error && rpcOrder) order = rpcOrder;
+      }
+      if (!order) {
+        order = data.orders.find(o =>
+          (o.order_code || '').toUpperCase() === code &&
+          [o.customer_email, o.customer_phone, o.tracking_token].some(v => String(v || '').toLowerCase() === verify)
+        ) || null;
+      }
+      if (!order) {
         resEl.innerHTML = `<div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-semibold">Pesanan tidak ditemukan atau verifikasi kepemilikan tidak cocok.</div>`;
         return;
       }
+      const items = order.items || order.order_items || [];
       resEl.innerHTML = `
         <div class="p-4 rounded-2xl bg-neutral-50 dark:bg-obsidian border border-gold/35 space-y-2 text-xs">
           <div class="flex items-center justify-between"><span class="font-mono font-bold text-sm gold-text">${esc(order.order_code)}</span><span class="px-2 py-0.5 rounded-full bg-gold/20 text-gold font-bold">${esc(order.order_status)}</span></div>
           <div>Pembeli: <b>${esc(order.customer_name)}</b> • Status Bayar: <b>${esc(order.payment_status)}</b></div>
           <div>Total: <b class="gold-text">${formatRp(order.total_amount)}</b></div>
-          <div class="pt-1 border-t border-neutral-200 dark:border-gold/15">${(order.items||[]).map(i => `<div>• ${esc(i.product_name)} x${i.quantity}</div>`).join('')}</div>
+          <div class="pt-1 border-t border-neutral-200 dark:border-gold/15">${items.map(i => `<div>• ${esc(i.product_name)} x${i.quantity}</div>`).join('')}</div>
         </div>
       `;
     }
 
-    // =========================================================================
-    // 8. TESTIMONI
-    // =========================================================================
     function setRating(val) {
       document.getElementById('testi-rating').value = val;
       document.querySelectorAll('.star-btn').forEach(b => {
@@ -1270,28 +1314,39 @@
     }
     async function submitTestimonial(e) {
       e.preventDefault();
-      if (!sb) { openConfigModal(); return; }
-      const { error } = await sb.from('testimonials').insert({
+      const row = {
+        id: 't_' + Date.now(),
         customer_name: document.getElementById('testi-name').value.trim(),
         rating: Number(document.getElementById('testi-rating').value),
         message: document.getElementById('testi-message').value.trim(),
         is_approved: false
-      });
-      if (error) { showToast('Gagal kirim testimoni: ' + error.message, 'error'); return; }
+      };
+      if (sb) {
+        const { error } = await sb.from('testimonials').insert({
+          customer_name: row.customer_name,
+          rating: row.rating,
+          message: row.message,
+          is_approved: false
+        });
+        if (error) {
+          data.testimonials.unshift(row);
+          saveLocalFallback();
+        }
+      } else {
+        data.testimonials.unshift(row);
+        saveLocalFallback();
+      }
       e.target.reset();
       setRating(5);
       showToast('Terima kasih! Ulasan Anda menunggu persetujuan admin.');
     }
 
-    // =========================================================================
-    // 9. BOT ZANN (PRODUK & FAQ SUPABASE)
-    // =========================================================================
     let botOpened = false;
     function toggleBot() {
       document.getElementById('bot-drawer').classList.toggle('hidden');
       if (!botOpened) {
         botOpened = true;
-        appendBot('bot', 'Halo! Saya <b>BOT ZANN</b>. Saya membaca data produk & FAQ langsung dari database Supabase ZANN STURR.');
+        appendBot('bot', 'Halo! Saya <b>BOT ZANN</b>. Saya membaca data produk & FAQ ZANN STURR.');
       }
     }
     function botQuickAsk(t) { document.getElementById('bot-input').value = t; sendBotMessage(new Event('submit')); }
@@ -1314,19 +1369,18 @@
       appendBot('user', esc(q));
       const low = q.toLowerCase();
 
-      // Cek FAQ database
       const matchedFaq = data.botFaq.find(f => (f.keywords || []).some(k => low.includes(String(k).toLowerCase())));
       if (matchedFaq) { appendBot('bot', esc(matchedFaq.answer)); return; }
 
       if (low.includes('produk') || low.includes('harga')) {
         const list = data.products.map(p => `• <b>${esc(p.name)}</b>: ${formatRp(p.price)}`).join('<br>');
-        appendBot('bot', list || 'Belum ada produk di database.');
+        appendBot('bot', list || 'Belum ada produk di katalog.');
       } else if (low.includes('cara') || low.includes('belanja')) {
         appendBot('bot', '1. Pilih produk & klik Beli/+Cart.<br>2. Isi Nama, Email, No. WA.<br>3. Scan QRIS & unggah bukti bayar.<br>4. Simpan ID Pesanan & Token Rahasia.');
       } else if (low.includes('bayar') || low.includes('qris')) {
-        appendBot('bot', 'Pembayaran menggunakan <b>QRIS resmi</b> dari admin saat checkout. Bukti bayar disimpan privat dan diverifikasi manual oleh admin.');
+        appendBot('bot', 'Pembayaran menggunakan <b>QRIS resmi</b> dari admin saat checkout.');
       } else if (low.includes('cek') || low.includes('status')) {
-        appendBot('bot', 'Gunakan menu <b>Cek Status Pesanan</b> dengan memasukkan ID Pesanan + Email/No. WA/Token Rahasia.');
+        appendBot('bot', 'Gunakan menu <b>Cek Status Pesanan</b> dengan ID Pesanan + Email/No. WA/Token Rahasia.');
       } else if (low.includes('jadwal')) {
         appendBot('bot', `Status saat ini: <b>${getStoreStatus().label}</b>.<br>LIBUR: 06.00-23.00 WIB.<br>MASUK: 06.00-10.00 & 17.00-21.00 WIB.`);
       } else if (low.includes('kontak') || low.includes('admin') || low.includes('wa')) {
@@ -1334,35 +1388,16 @@
         appendBot('bot', link === '#' ? 'Nomor WhatsApp admin belum diatur.' : `Hubungi admin: <a href="${link}" target="_blank" class="text-gold underline font-bold">Chat WhatsApp</a>`);
       } else {
         const link = waLink('Halo Admin ZANN STURR, saya ada pertanyaan: ' + q);
-        appendBot('bot', `Maaf, saya tidak menemukan jawaban di database. Silakan hubungi <a href="${link}" target="_blank" class="text-gold underline font-bold">WhatsApp Admin</a>.`);
+        appendBot('bot', `Belum ada di FAQ. Silakan hubungi <a href="${link}" target="_blank" class="text-gold underline font-bold">WhatsApp Admin</a>.`);
       }
     }
 
-    // =========================================================================
-    // 10. ADMIN AUTH, DASHBOARD & DRAG-AND-DROP
-    // =========================================================================
     async function verifyAdminRole(user) {
-      // 1. Coba baca dari tabel profiles
-      const { data: prof, error: profErr } = await sb
-        .from('profiles')
-        .select('role')
-        .eq('id', user.id)
-        .maybeSingle();
-
-      if (!profErr && prof && String(prof.role).toLowerCase() === 'admin') {
-        return true;
-      }
-
-      // 2. Fallback ke RPC is_admin()
+      const { data: prof, error: profErr } = await sb.from('profiles').select('role').eq('id', user.id).maybeSingle();
+      if (!profErr && prof && String(prof.role).toLowerCase() === 'admin') return true;
       const { data: rpcAdmin, error: rpcErr } = await sb.rpc('is_admin');
-      if (!rpcErr && rpcAdmin === true) {
-        return true;
-      }
-
-      // 3. Fallback ke metadata JWT
-      const metaRole =
-        user?.app_metadata?.role ||
-        user?.user_metadata?.role;
+      if (!rpcErr && rpcAdmin === true) return true;
+      const metaRole = user?.app_metadata?.role || user?.user_metadata?.role;
       return String(metaRole || '').toLowerCase() === 'admin';
     }
 
@@ -1434,9 +1469,9 @@
         sb.from('payments').select('*').order('created_at', { ascending: false }),
         sb.from('admin_activity').select('*').order('created_at', { ascending: false }).limit(20)
       ]);
-      if (orders.data) data.orders = orders.data;
-      if (payments.data) data.payments = payments.data;
-      if (act.data) data.adminActivity = act.data;
+      if (orders.data && !orders.error) data.orders = orders.data;
+      if (payments.data && !payments.error) data.payments = payments.data;
+      if (act.data && !act.error) data.adminActivity = act.data;
     }
 
     function switchAdminTab(tab) {
@@ -1475,8 +1510,8 @@
             <div class="font-bold gold-text">${editingProductId ? 'Edit Produk' : 'Tambah Produk Baru'}</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="ap-name" required placeholder="Nama produk" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
-              <input id="ap-price" type="number" required placeholder="Harga" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
-              <input id="ap-stock" type="number" value="10" placeholder="Stok" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="ap-price" type="text" inputmode="numeric" required placeholder="Harga (mis. 25000)" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="ap-stock" type="text" inputmode="numeric" value="10" placeholder="Stok" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
             </div>
             <textarea id="ap-desc" rows="2" placeholder="Deskripsi" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25"></textarea>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1579,7 +1614,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="apromo-code" required placeholder="KODEVOUCHER" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25 uppercase" />
               <input id="apromo-pct" type="number" placeholder="Diskon %" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
-              <input id="apromo-fix" type="number" placeholder="Diskon Rupiah" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
+              <input id="apromo-fix" type="text" inputmode="numeric" placeholder="Diskon Rupiah" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal border border-neutral-300 dark:border-gold/25" />
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-obsidian font-bold">Simpan Voucher</button>
           </form>
@@ -1609,7 +1644,6 @@
       }
     }
 
-    // DRAG AND DROP REORDERING (Kecepatan Sedang 0.35s)
     function onProdDragStart(e, id) { draggedProdId = id; e.dataTransfer.effectAllowed = 'move'; }
     function onProdDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
     function onProdDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
@@ -1622,11 +1656,13 @@
       if (fromIdx < 0 || toIdx < 0) return;
       const [moved] = data.products.splice(fromIdx, 1);
       data.products.splice(toIdx, 0, moved);
+      saveLocalFallback();
       renderAdminTab();
       renderProducts();
-      // Simpan sort_order ke Supabase
-      for (let i = 0; i < data.products.length; i++) {
-        await sb.from('products').update({ sort_order: i }).eq('id', data.products[i].id);
+      if (sb) {
+        for (let i = 0; i < data.products.length; i++) {
+          await sb.from('products').update({ sort_order: i }).eq('id', data.products[i].id);
+        }
       }
       showToast('Urutan produk berhasil disimpan!');
     }
@@ -1634,110 +1670,191 @@
     async function adminSaveProduct(e) {
       e.preventDefault();
       const name = document.getElementById('ap-name').value.trim();
-      const price = Number(document.getElementById('ap-price').value);
-      const stock = Number(document.getElementById('ap-stock').value);
+      const price = parseNumberInput(document.getElementById('ap-price').value, 0);
+      const stock = parseNumberInput(document.getElementById('ap-stock').value, 10);
       const description = document.getElementById('ap-desc').value.trim();
-      let image_url = null, icon_url = null;
       const imgFile = document.getElementById('ap-img').files[0];
       const iconFile = document.getElementById('ap-icon').files[0];
-      if (imgFile) {
-        const path = `prod_${Date.now()}_${imgFile.name}`;
-        const { error } = await sb.storage.from('product-images').upload(path, imgFile);
-        if (!error) image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+
+      let image_url = null;
+      let icon_url = null;
+      let dbError = null;
+
+      if (sb) {
+        if (imgFile) {
+          const path = `prod_${Date.now()}_${imgFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+          const { error } = await sb.storage.from('product-images').upload(path, imgFile);
+          if (!error) image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+          else image_url = await fileToDataUrl(imgFile);
+        }
+        if (iconFile) {
+          const path = `icon_${Date.now()}_${iconFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+          const { error } = await sb.storage.from('product-icons').upload(path, iconFile);
+          if (!error) icon_url = sb.storage.from('product-icons').getPublicUrl(path).data.publicUrl;
+          else icon_url = await fileToDataUrl(iconFile);
+        }
+        const { data: inserted, error } = await sb.from('products').insert({
+          name, price, stock, description, image_url, icon_url, is_available: true, sort_order: data.products.length
+        }).select().single();
+        if (error) dbError = error;
+        else if (inserted) data.products.push(inserted);
       }
-      if (iconFile) {
-        const path = `icon_${Date.now()}_${iconFile.name}`;
-        const { error } = await sb.storage.from('product-icons').upload(path, iconFile);
-        if (!error) icon_url = sb.storage.from('product-icons').getPublicUrl(path).data.publicUrl;
+
+      if (!sb || dbError) {
+        if (!image_url && imgFile) image_url = await fileToDataUrl(imgFile);
+        if (!icon_url && iconFile) icon_url = await fileToDataUrl(iconFile);
+        data.products.push({
+          id: 'loc_' + Date.now(),
+          name, price, stock, description, image_url, icon_url,
+          is_available: true, is_flash_sale: false, sort_order: data.products.length
+        });
+        saveLocalFallback();
+        showToast(dbError ? 'Tabel Supabase belum siap; produk disimpan lokal (fallback).' : 'Produk disimpan lokal.', 'info');
+      } else {
+        saveLocalFallback();
+        showToast('Produk ditambahkan ke Supabase!');
       }
-      const { error } = await sb.from('products').insert({ name, price, stock, description, image_url, icon_url, sort_order: data.products.length });
-      if (error) { showToast('Gagal simpan produk: ' + error.message, 'error'); return; }
-      showToast('Produk ditambahkan ke Supabase!');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminDeleteProduct(id) {
-      await sb.from('products').delete().eq('id', id);
+      if (sb) await sb.from('products').delete().eq('id', id);
+      data.products = data.products.filter(p => p.id !== id);
+      saveLocalFallback();
       showToast('Produk dihapus.');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminUpdateOrderStatus(orderId, status) {
-      await sb.from('orders').update({ order_status: status }).eq('id', orderId);
+      if (sb) await sb.from('orders').update({ order_status: status }).eq('id', orderId);
+      const target = data.orders.find(o => o.id === orderId);
+      if (target) target.order_status = status;
+      saveLocalFallback();
       showToast(`Status pesanan diperbarui ke ${status}.`);
-      loadAdminData();
+      renderAdminTab();
     }
+
     async function viewPrivateProof(path, code) {
+      if (!sb) { showToast('Signed URL memerlukan koneksi Supabase.', 'error'); return; }
       const { data: signed, error } = await sb.storage.from('payment-proofs-private').createSignedUrl(path, 60);
       if (error || !signed?.signedUrl) { showToast('Gagal membuat signed URL bukti privat.', 'error'); return; }
       openLightbox(signed.signedUrl, `Bukti Privat ${code} (Berlaku 60 detik)`);
     }
+
     async function adminSaveQris(e) {
       e.preventDefault();
       const instructions = document.getElementById('aq-instr').value.trim();
       const file = document.getElementById('aq-file').files[0];
       const existing = data.paymentMethods.find(p => p.type === 'qris') || data.paymentMethods[0];
       let qris_image_url = existing?.qris_image_url || null;
+
       if (file) {
-        const path = `qris_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-        const { error } = await sb.storage.from('product-images').upload(path, file);
-        if (error) { showToast('Upload QRIS gagal: ' + error.message, 'error'); return; }
-        qris_image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+        if (sb) {
+          const path = `qris_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+          const { error } = await sb.storage.from('product-images').upload(path, file);
+          qris_image_url = !error ? sb.storage.from('product-images').getPublicUrl(path).data.publicUrl : await fileToDataUrl(file);
+        } else {
+          qris_image_url = await fileToDataUrl(file);
+        }
       }
-      if (existing?.id) {
-        await sb.from('payment_methods').update({ instructions, qris_image_url, is_active: true }).eq('id', existing.id);
+
+      if (sb) {
+        if (existing?.id && !String(existing.id).startsWith('loc_')) {
+          await sb.from('payment_methods').update({ instructions, qris_image_url, is_active: true }).eq('id', existing.id);
+        } else {
+          await sb.from('payment_methods').insert({ type: 'qris', name: 'QRIS', instructions, qris_image_url, is_active: true, sort_order: 0 });
+        }
+      }
+      if (existing) {
+        existing.instructions = instructions;
+        existing.qris_image_url = qris_image_url;
       } else {
-        await sb.from('payment_methods').insert({ type: 'qris', name: 'QRIS', instructions, qris_image_url, is_active: true, sort_order: 0 });
+        data.paymentMethods.push({ id: 'loc_qris', type: 'qris', name: 'QRIS', instructions, qris_image_url, is_active: true });
       }
+      saveLocalFallback();
       showToast('QRIS tersimpan!');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminAddGallery(e) {
       e.preventDefault();
       const title = document.getElementById('ag-title').value.trim();
       const display_date = document.getElementById('ag-date').value.trim();
       const file = document.getElementById('ag-file').files[0];
       if (!file) return;
-      const path = `gal_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-      const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
-      if (upErr) { showToast('Upload gagal: ' + upErr.message, 'error'); return; }
-      const image_url = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
-      const { error } = await sb.from('public_payment_gallery').insert({ title, display_date, image_url, is_published: true, sort_order: data.publicGallery.length });
-      if (error) { showToast('Simpan galeri gagal: ' + error.message, 'error'); return; }
-      showToast('Galeri publik ditambahkan!');
-      loadPublicData();
+
+      let image_url = null;
+      let dbError = null;
+      if (sb) {
+        const path = `gal_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+        const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
+        image_url = !upErr ? sb.storage.from('product-images').getPublicUrl(path).data.publicUrl : await fileToDataUrl(file);
+        const { error } = await sb.from('public_payment_gallery').insert({ title, display_date, image_url, is_published: true, sort_order: data.publicGallery.length });
+        if (error) dbError = error;
+      }
+      if (!image_url) image_url = await fileToDataUrl(file);
+      data.publicGallery.push({ id: 'loc_g_' + Date.now(), title, display_date, image_url, is_published: true });
+      saveLocalFallback();
+      showToast(dbError ? 'Galeri disimpan lokal (fallback).' : 'Galeri publik ditambahkan!', dbError ? 'info' : 'success');
+      renderAll();
     }
+
     async function adminDeleteGallery(id) {
-      await sb.from('public_payment_gallery').delete().eq('id', id);
+      if (sb) await sb.from('public_payment_gallery').delete().eq('id', id);
+      data.publicGallery = data.publicGallery.filter(g => g.id !== id);
+      saveLocalFallback();
       showToast('Galeri dihapus.');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminSaveSchedule(e) {
       e.preventDefault();
       const schedule_mode = document.getElementById('as-mode').value;
       const schedule_day_type = document.getElementById('as-day').value;
-      await sb.from('store_settings').upsert([
-        { key: 'schedule_mode', value: schedule_mode },
-        { key: 'schedule_day_type', value: schedule_day_type }
-      ], { onConflict: 'key' });
+      if (sb) {
+        await sb.from('store_settings').upsert([
+          { key: 'schedule_mode', value: schedule_mode },
+          { key: 'schedule_day_type', value: schedule_day_type }
+        ], { onConflict: 'key' });
+      }
+      data.settings.schedule_mode = schedule_mode;
+      data.settings.schedule_day_type = schedule_day_type;
+      saveLocalFallback();
       showToast('Jadwal disimpan!');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminSaveWa(e) {
       e.preventDefault();
       const label = document.getElementById('awa-label').value.trim() || 'Admin Utama';
       const phone_international = cleanPhone(document.getElementById('awa-phone').value.trim());
       const existing = data.waContacts[0];
-      if (existing?.id) {
-        await sb.from('whatsapp_contacts').update({ label, phone_international, is_active: true }).eq('id', existing.id);
-      } else {
-        await sb.from('whatsapp_contacts').insert({ label, phone_international, default_message: 'Halo Admin ZANN STURR', is_active: true, sort_order: 0 });
+      if (sb) {
+        if (existing?.id && !String(existing.id).startsWith('loc_')) {
+          await sb.from('whatsapp_contacts').update({ label, phone_international, is_active: true }).eq('id', existing.id);
+        } else {
+          await sb.from('whatsapp_contacts').insert({ label, phone_international, default_message: 'Halo Admin ZANN STURR', is_active: true, sort_order: 0 });
+        }
       }
+      if (existing) {
+        existing.label = label;
+        existing.phone_international = phone_international;
+      } else {
+        data.waContacts.push({ id: 'loc_wa', label, phone_international, default_message: 'Halo Admin ZANN STURR', is_active: true });
+      }
+      saveLocalFallback();
       showToast('Kontak WA tersimpan!');
-      loadPublicData();
+      renderAll();
     }
+
     async function adminLoadPendingTestimonials() {
       const box = document.getElementById('admin-testi-list');
-      if (!box || !sb) return;
-      const { data: rows } = await sb.from('testimonials').select('*').order('created_at', { ascending: false }).limit(20);
+      if (!box) return;
+      let rows = data.testimonials;
+      if (sb) {
+        const { data: dbRows, error } = await sb.from('testimonials').select('*').order('created_at', { ascending: false }).limit(20);
+        if (!error && dbRows) rows = dbRows;
+      }
       if (!rows?.length) { box.innerHTML = `<div class="text-neutral-500">Belum ada testimoni.</div>`; return; }
       box.innerHTML = rows.map(t => `
         <div class="p-3 rounded-xl bg-neutral-50 dark:bg-obsidian border border-gold/20 flex items-center justify-between gap-2">
@@ -1749,29 +1866,57 @@
         </div>
       `).join('');
     }
-    async function adminApproveTesti(id) { await sb.from('testimonials').update({ is_approved: true }).eq('id', id); adminLoadPendingTestimonials(); loadPublicData(); }
-    async function adminDeleteTesti(id) { await sb.from('testimonials').delete().eq('id', id); adminLoadPendingTestimonials(); loadPublicData(); }
+    async function adminApproveTesti(id) {
+      if (sb) await sb.from('testimonials').update({ is_approved: true }).eq('id', id);
+      const t = data.testimonials.find(x => x.id === id);
+      if (t) t.is_approved = true;
+      saveLocalFallback();
+      adminLoadPendingTestimonials();
+      renderTestimonials();
+    }
+    async function adminDeleteTesti(id) {
+      if (sb) await sb.from('testimonials').delete().eq('id', id);
+      data.testimonials = data.testimonials.filter(x => x.id !== id);
+      saveLocalFallback();
+      adminLoadPendingTestimonials();
+      renderTestimonials();
+    }
+
     async function adminAddPromo(e) {
       e.preventDefault();
       const voucher_code = document.getElementById('apromo-code').value.trim().toUpperCase();
       const discount_percent = Number(document.getElementById('apromo-pct').value) || null;
-      const discount_fixed = Number(document.getElementById('apromo-fix').value) || null;
-      await sb.from('promotions').insert({ voucher_code, discount_percent, discount_fixed, is_active: true });
+      const discount_fixed = parseNumberInput(document.getElementById('apromo-fix').value, 0) || null;
+      if (sb) await sb.from('promotions').insert({ voucher_code, discount_percent, discount_fixed, is_active: true });
+      data.promotions.push({ id: 'loc_p_' + Date.now(), voucher_code, discount_percent, discount_fixed, is_active: true });
+      saveLocalFallback();
       showToast('Voucher ditambahkan!');
-      loadPublicData();
+      renderAdminTab();
     }
-    async function adminDeletePromo(id) { await sb.from('promotions').delete().eq('id', id); loadPublicData(); }
+    async function adminDeletePromo(id) {
+      if (sb) await sb.from('promotions').delete().eq('id', id);
+      data.promotions = data.promotions.filter(x => x.id !== id);
+      saveLocalFallback();
+      renderAdminTab();
+    }
+
     async function adminAddFaq(e) {
       e.preventDefault();
       const keywords = document.getElementById('afaq-kw').value.split(',').map(s => s.trim()).filter(Boolean);
       const answer = document.getElementById('afaq-ans').value.trim();
-      await sb.from('bot_faq').insert({ keywords, answer, is_active: true });
+      if (sb) await sb.from('bot_faq').insert({ keywords, answer, is_active: true });
+      data.botFaq.push({ id: 'loc_f_' + Date.now(), keywords, answer, is_active: true });
+      saveLocalFallback();
       showToast('FAQ ditambahkan!');
-      loadPublicData();
+      renderAdminTab();
     }
-    async function adminDeleteFaq(id) { await sb.from('bot_faq').delete().eq('id', id); loadPublicData(); }
+    async function adminDeleteFaq(id) {
+      if (sb) await sb.from('bot_faq').delete().eq('id', id);
+      data.botFaq = data.botFaq.filter(x => x.id !== id);
+      saveLocalFallback();
+      renderAdminTab();
+    }
 
-    // THEME & INIT
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-gold text-sm' : 'fa-solid fa-moon text-obsidian text-sm';
